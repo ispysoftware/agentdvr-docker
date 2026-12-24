@@ -417,6 +417,9 @@ mv /path/to/recordings/video /ispyagentdvr/media/old</code></pre>
     devices:
         - /dev/snd:/dev/snd
 </code></pre>
+<p><strong>UDP cameras on Linux hosts:</strong> if high-bitrate cameras using RTSP over UDP drop packets or show corrupted video, raise the maximum UDP buffer size. Run this on the host (it can't be set from the container or the Compose file), then restart the container:</p>
+<pre><code>echo "net.core.rmem_max = 16777216" | sudo tee /etc/sysctl.d/99-agentdvr.conf
+sudo sysctl --system</code></pre>
 <p><strong>ARM boards:</strong> Raspberry Pi 4 and newer may support limited hardware acceleration with the right host setup. Performance varies; if you find a reliable VAAPI/VPU configuration, share it on GitHub and it can be documented with credit.</p>
 <p><strong>Before submitting an issue:</strong></p>
   <ul>
